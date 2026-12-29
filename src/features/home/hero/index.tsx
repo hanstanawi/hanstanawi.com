@@ -1,25 +1,13 @@
-'use client';
-import Parallax from 'components/layouts/Parallax';
 import SectionLayout from 'components/layouts/SectionLayout';
 import SocialLinks from 'components/links/SocialLinks';
 import Button from 'components/ui/Button';
-import { useInView } from 'framer-motion';
-import useMediaQuery from 'hooks/use-media-query';
-import { animateInViewElement } from 'lib/animation.lib';
 import Link from 'next/link';
 import Circles from 'public/assets/circles.svg';
-import { useRef } from 'react';
 
 const SUBTITLE = `I'm a full stack engineer specializing building things for web
 and based in Rotterdam, Netherlands`;
 
 const Hero = () => {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const isInView = useInView(ref, { once: true });
-  const isMobile = useMediaQuery('(max-width: 768px)');
-
-  const initialDelay = isMobile ? 0 : 4;
-
   const firstTitle = (
     <p className="pb-2 text-lg font-light text-gray-500 dark:text-tealGreen md:text-xl">
       Hi, my name is
@@ -52,33 +40,15 @@ const Hero = () => {
   const items = [firstTitle, secondTitle, subtitle, cta];
 
   return (
-    <SectionLayout id="hero" forwardedRef={ref}>
-      <Parallax offset={0}>
-        <div className="flex h-[100vh] flex-col items-start justify-center gap-y-2 pt-14">
-          {items.map((item, i) => (
-            <div
-              key={i}
-              style={animateInViewElement(isInView, {
-                direction: 'translateY(20px)',
-                speed: 0.3,
-                delay: (i + initialDelay) * 200,
-              })}
-              className="z-10"
-            >
-              {item}
-            </div>
-          ))}
-        </div>
-      </Parallax>
-      <div
-        className="absolute -right-32 top-0 hidden dark:hidden lg:block"
-        style={animateInViewElement(isInView, {
-          direction: 'translateY(0px)',
-          speed: 1,
-          delay: 1400,
-          opacity: 0.5,
-        })}
-      >
+    <SectionLayout id="hero">
+      <div className="flex h-[100vh] flex-col items-start justify-center gap-y-2 pt-14">
+        {items.map((item, i) => (
+          <div key={i} className="z-10">
+            {item}
+          </div>
+        ))}
+      </div>
+      <div className="absolute -right-32 top-0 hidden opacity-50 dark:hidden lg:block">
         <Circles />
       </div>
     </SectionLayout>
