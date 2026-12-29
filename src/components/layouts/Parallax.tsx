@@ -5,7 +5,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 
 type ParallaxProps = {
   children: ReactNode;
@@ -23,7 +23,7 @@ const Parallax = ({
   const prefersReducedMotion = useReducedMotion();
   const [elementTop, setElementTop] = useState(0);
   const [clientHeight, setClientHeight] = useState(0);
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   const { scrollY } = useScroll();
 
@@ -39,18 +39,16 @@ const Parallax = ({
 
   useEffect(() => {
     const element = ref.current;
+    if (!element) return;
+
     const onResize = () => {
-      setElementTop(
-        /* @ts-ignore-next */
-        element.getBoundingClientRect().top + window.scrollY ||
-          window.pageYOffset,
-      );
+      setElementTop(element.getBoundingClientRect().top + window.scrollY);
       setClientHeight(window.innerHeight);
     };
     onResize();
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
-  }, [ref]);
+  }, [prefersReducedMotion]);
 
   // Don't parallax if the user has "reduced motion" enabled
   if (prefersReducedMotion) {
