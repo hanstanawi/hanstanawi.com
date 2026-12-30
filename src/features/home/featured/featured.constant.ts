@@ -1,3 +1,6 @@
+import linkedoutImage from 'public/images/linkedout_app.png';
+import luminaImage from 'public/images/lumina_landing_page.png';
+import orderBookImage from 'public/images/order_book_app.png';
 import { Project } from 'types/projects.type';
 
 export const projects: Project[] = [
@@ -8,7 +11,7 @@ export const projects: Project[] = [
     githubUrl: null,
     demoUrl: 'https://getlumina.com',
     technologies: ['Next.js', 'TypeScript', 'TailwindCSS'],
-    imageSrc: '/images/lumina_landing_page.png',
+    imageSrc: luminaImage,
   },
   {
     id: 'order-book-app',
@@ -18,7 +21,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/hanstanawi/order-book-app',
     demoUrl: 'https://order-book-app.vercel.app/',
     technologies: ['React', 'Redux', 'TypeScript', 'Websocket', 'TailwindCSS'],
-    imageSrc: '/images/order_book_app.png',
+    imageSrc: orderBookImage,
   },
   {
     id: 'linkedout-app',
@@ -27,6 +30,6 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/hanstanawi/linkedout-app',
     demoUrl: 'https://work-experience-app.vercel.app',
     technologies: ['React', 'TypeScript', 'Redux', 'TailwindCSS', 'Vite'],
-    imageSrc: '/images/linkedout_app.png',
+    imageSrc: linkedoutImage,
   },
 ];

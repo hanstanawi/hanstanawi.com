@@ -1,5 +1,5 @@
 import { cn } from 'lib/utils.lib';
-import Image from 'next/legacy/image';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Project } from 'types/projects.type';
 
@@ -35,9 +35,9 @@ const ProjectImage = ({ project }: ProjectImageProps) => {
         alt={project.id}
         width={1450}
         height={770}
-        className="h-full rounded-md"
+        className="aspect-[1450/770] h-auto w-full rounded-md"
         placeholder="blur"
-        blurDataURL={`/_next/image?url=${String(project.imageSrc)}&w=16&q=1`}
+        sizes="(min-width: 1280px) 567px, (min-width: 1024px) 414px, (min-width: 768px) 616px, (min-width: 640px) 512px, (min-width: 384px) 336px, calc(100vw - 48px)"
       />
     </Link>
   );

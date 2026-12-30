@@ -1,3 +1,5 @@
+import type { StaticImageData } from 'next/image';
+
 export type Project = {
   id: string;
   title: string;
@@ -5,5 +7,5 @@ export type Project = {
   githubUrl: string | null;
   demoUrl: string;
   technologies: string[];
-  imageSrc: string;
+  imageSrc: StaticImageData;
 };
