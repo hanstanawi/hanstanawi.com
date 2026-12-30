@@ -41,3 +41,7 @@ Make sure <a href="https://www.nodejs.org" target="_blank">Node.js</a> is instal
    ```sh
    pnpm start
    ```
+
+## Dependency compatibility
+
+Next.js remains on version 15 and Tailwind CSS on version 3 to preserve the site's existing browser support. Next.js 16 and Tailwind CSS 4 require newer browser versions.
