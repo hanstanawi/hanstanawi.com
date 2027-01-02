@@ -9,7 +9,7 @@
 
 ## Development Commands
 
-Use Node.js 18 or newer and pnpm 8 or newer, as declared in `package.json`.
+Use a Node.js release from the `engines.node` range and the pnpm version pinned in `package.json`.
 
 - `pnpm install` installs dependencies and sets up Husky hooks.
 - `pnpm dev` runs the local development server at `http://localhost:3000`.
@@ -22,7 +22,7 @@ Use strict TypeScript and follow Prettier’s two-space indentation, single quot
 
 ## Testing
 
-Write component tests as adjacent `*.test.tsx` files using Jest, jsdom, and React Testing Library. Shared setup loads `jest-dom` matchers. Run `pnpm test` for the suite or `pnpm test:watch` while iterating. GitHub Actions runs `pnpm build` and `pnpm test:ci` for pull requests targeting `main`. Jest has no configured coverage threshold.
+Write component tests as adjacent `*.test.tsx` files using Jest, jsdom, and React Testing Library. Shared setup loads `jest-dom` matchers. Run `pnpm test` for the suite or `pnpm test:watch` while iterating. GitHub Actions runs `pnpm lint`, `pnpm build`, and `pnpm test:ci` for pull requests targeting `main`. Jest has no configured coverage threshold.
 
 ## Commits and Pull Requests
 

@@ -13,7 +13,7 @@
 
 ## 🛠 Installation and Set Up
 
-Make sure <a href="https://www.nodejs.org" target="_blank">Node.js</a> is installed.
+Install Node.js 22.18.0 or later on the 22.x, 24.x, or 26.x release line. Use the pnpm version pinned in `package.json`.
 
 1. Install dependencies
 
@@ -45,3 +45,5 @@ Make sure <a href="https://www.nodejs.org" target="_blank">Node.js</a> is instal
 ## Dependency compatibility
 
 Next.js remains on version 15 and Tailwind CSS on version 3 to preserve the site's existing browser support. Next.js 16 and Tailwind CSS 4 require newer browser versions.
+
+ESLint stays on version 9 while the Next.js preset plugins do not support version 10. TypeScript remains on version 6.0 because the Next.js ESLint preset requires a version below 6.1. lint-staged stays on version 16 because version 17 requires Git 2.32 or newer.
